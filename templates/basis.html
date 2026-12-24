@@ -1,0 +1,58 @@
+{% import "onderdelen.html" as deel %}
+<!DOCTYPE html>
+<html lang="nl" data-style="{{ site.style }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+<link rel="icon" href="/static/img/pion.png">
+<link rel="stylesheet" href="/static/stijl.css">
+<script>try { if (localStorage.getItem('letter') === 'dyslexie') document.documentElement.dataset.letter = 'dyslexie'; } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="tafel">
+  <header class="kop">
+    <div class="kop-links">
+      <button class="leesknop" type="button" role="switch" aria-checked="false" hidden><i></i>Lettertype voor dyslexie</button>
+      <a class="titel" href="/">{{ site.name }}</a>
+    </div>
+    <form class="zoek" action="/zoeken/" role="search">
+      <label class="weg" for="zoekveld">Zoek een spel</label>
+      <input id="zoekveld" type="search" name="q" placeholder="Zoek een spel" required>
+      <button>Zoek</button>
+    </form>
+    <img class="stukken" src="/static/img/stukken.svg" alt="" width="430" height="110">
+    <img class="sprites" src="/static/img/sprites.png" alt="" width="300" height="64">
+  </header>
+  <nav class="menu" aria-label="Hoofdmenu">
+    {% for name, link in menu %}
+    <a class="m-{{ name|lower }}" href="{{ link }}"{% if url == link or (link != '/' and url.startswith(link)) %} aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
+  <div class="blad">
+    <main id="inhoud">
+{% block main %}{% endblock %}
+    </main>
+    <aside class="recent" aria-labelledby="recent-kop">
+      <h2 id="recent-kop">Recente toevoegingen</h2>
+      <ul>
+        {% for r in recent %}
+        <li class="{{ r.kind }}"><a href="{{ r.url }}">{{ r.game.title }}</a> <span>{{ 'video' if r.kind == 'video' else 'scan' }}, {{ r.date|nl_date }}</span></li>
+        {% else %}
+        <li>Nog niets toegevoegd.</li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+  <footer class="voet">
+    <a href="https://{{ site.youtube }}"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#e01b1b"/><path d="M9.5 4.5v8l7-4z" fill="#fff"/></svg>{{ site.youtube }}</a>
+    <a href="https://{{ site.vimeo }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#17a3d6"/><path d="M5 8.6l.8 1s1-.8 1.4-.8c1.6 0 2 8.7 4.3 8.7 2.4 0 7-6.2 7-9.2 0-3.7-5-3.2-5.7.8 2.5-1.2 1.6 1.7.2 3.7-1.4 1.9-1.4-3-1.9-5.200C10.6 5.2 8.5 5.6 5 8.600z" fill="#fff"/></svg>{{ site.vimeo }}</a>
+    <a href="/contact/"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="15.5" rx="1.5" fill="#fff3cf" stroke="#4a2a10" stroke-width="1.5"/><path d="M1.5 2l10.5 8L22.5 2" fill="none" stroke="#4a2a10" stroke-width="1.5"/></svg>Contact</a>
+    <small data-start="{{ site.start_year }}">{{ site.start_year }}{% if this_year > site.start_year %}-{{ this_year }}{% endif %}</small>
+  </footer>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>

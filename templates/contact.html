@@ -1,0 +1,21 @@
+{% extends "basis.html" %}
+{% block main %}
+<h1>Contact</h1>
+<section class="tekst">{{ text }}</section>
+<form class="contact" action="https://api.web3forms.com/submit" method="post" data-sleutel="{{ 'ja' if site.web3forms_key else '' }}">
+  <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+  <input type="hidden" name="from_name" value="{{ site.name }}">
+  <input type="checkbox" name="botcheck" class="weg" tabindex="-1" aria-hidden="true" autocomplete="off">
+  <label for="naam">Naam</label>
+  <input id="naam" name="name" autocomplete="name" required>
+  <label for="email">E-mailadres (alleen als je antwoord wilt)</label>
+  <input id="email" name="email" type="email" autocomplete="email">
+  <label for="onderwerp">Onderwerp</label>
+  <input id="onderwerp" name="subject" required>
+  <label for="bericht">Bericht</label>
+  <textarea id="bericht" name="message" rows="8" required></textarea>
+  <button class="knop groot">Verstuur</button>
+  <p class="status" role="status"></p>
+</form>
+<p class="klein">Je bericht komt via de dienst Web3Forms in mijn mailbox. Ik gebruik je gegevens alleen om te antwoorden.</p>
+{% endblock %}

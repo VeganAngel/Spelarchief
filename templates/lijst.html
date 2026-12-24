@@ -1,0 +1,12 @@
+{% extends "basis.html" %}
+{% block main %}
+<p class="kruimel"><a href="/{{ key }}/">Terug naar {{ 'de Videobank' if key == 'videobank' else 'het Archief' }}</a></p>
+<h1>{{ title }}</h1>
+<ul class="lijst">
+  {% for g in games %}
+  <li><a href="{{ g[part].url }}">{{ g.title }}</a></li>
+  {% endfor %}
+</ul>
+<hr>
+{{ deel.kiezer(key, letters, used, cats, counts, current) }}
+{% endblock %}

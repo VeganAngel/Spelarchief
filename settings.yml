@@ -1,0 +1,13 @@
+# General settings for the whole site.
+name: Angel's Spelarchief
+description: Tweedehands spellen op video, met scans om te downloaden.
+start_year: 2026
+
+# "speeltafel" (style A) or "mix" (A with pixel icons and 2000s windows)
+style: mix
+
+youtube: youtube.com/angelsspelarchief
+vimeo: vimeo.com/angelsspelarchief
+
+# Free key from web3forms.com. The contact form emails you once this is filled in.
+web3forms_key: ""

@@ -1,0 +1,15 @@
+{% extends "basis.html" %}
+{% block description %}Video over {{ game.title }}.{% endblock %}
+{% block main %}
+<p class="kruis">
+  {% if game.archive %}<a class="knop" href="{{ game.archive.url }}">Naar de scans in het Archief</a>
+  {% else %}Van dit spel staan nog geen scans in het Archief.{% endif %}
+</p>
+<h1>{{ game.title }}</h1>
+<p class="datum">Video geplaatst op <time datetime="{{ game.video.date }}">{{ game.video.date|nl_date }}</time></p>
+{{ deel.gegevens(game) }}
+{% if game.intro %}{{ game.intro|md }}{% endif %}
+{{ deel.speler(game) }}
+{% if game.video.summary %}<div class="beschrijving"><strong>Wat je ziet</strong>{{ game.video.summary|md }}</div>{% endif %}
+{{ deel.transcript('Transcript van de video', game.video.transcript) }}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "basis.html" %}
+{% block main %}
+<h1>{{ sec.name }}</h1>
+{{ deel.kiezer(key, letters, used, cats, counts) }}
+<h2>Nieuwste eerst</h2>
+<ul class="lijst">
+  {% for g in games %}
+  <li><a href="{{ g[part].url }}">{{ g.title }}</a> <span>{{ g[part].date|nl_date }}</span></li>
+  {% else %}
+  <li>Hier staat nog niets.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,21 @@
+title: Dobbelkapitein
+category: Dobbelspellen
+year: '1986'
+publisher: Voorbeelduitgever
+intro: Dit is een verzonnen voorbeeldspel, om te laten zien hoe de site werkt.
+video:
+  date: 2026-11-15
+  youtube: https://www.youtube.com/watch?v=voorbeeld00
+  vimeo: https://vimeo.com/100000000
+  thumbnail: /files/images/dobbelkapitein.jpg
+  summary: Vijf dobbelstenen naast een scorekaart met een zeilschip.
+  transcript: |
+    Je gooit met vijf dobbelstenen. Eerst heb je een schip nodig, dan een kapitein en dan een bemanning.
+archive:
+  date: 2026-11-18
+  pdf: /files/pdf/dobbelkapitein.pdf
+  summary: Een scorekaart met een zeilschip en vijf dobbelstenen.
+  transcript: |
+    ### Pagina 1
+
+    Zes is het schip. Vijf is de kapitein. Vier is de bemanning. De rest is de lading.

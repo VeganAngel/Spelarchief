@@ -1,0 +1,11 @@
+{% extends "basis.html" %}
+{% block main %}
+<h1>Nieuws</h1>
+<p>De vijf nieuwste video's en de vijf nieuwste scans. <a href="#scans">Direct naar de scans</a>.</p>
+<section><h2 class="balk">Nieuwste video's</h2>
+{% for g in videos %}{{ deel.videoblok(g, 3) }}{% else %}<p>Er zijn nog geen video's.</p>{% endfor %}
+</section>
+<section id="scans"><h2 class="balk">Nieuwste scans</h2>
+{% for g in scans %}{{ deel.scanblok(g, 3) }}{% else %}<p>Er zijn nog geen scans.</p>{% endfor %}
+</section>
+{% endblock %}

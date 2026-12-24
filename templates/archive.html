@@ -1,0 +1,21 @@
+{% extends "basis.html" %}
+{% block description %}Scan van {{ game.title }} om te downloaden als pdf.{% endblock %}
+{% block main %}
+<p class="kruis">
+  {% if game.video %}<a class="knop" href="{{ game.video.url }}">Naar de video in de Videobank</a>
+  {% else %}Van dit spel is nog geen video.{% endif %}
+</p>
+<h1>{{ game.title }}</h1>
+<p class="datum">Scan toegevoegd op <time datetime="{{ game.archive.date }}">{{ game.archive.date|nl_date }}</time></p>
+{{ deel.gegevens(game) }}
+{% if game.intro %}{{ game.intro|md }}{% endif %}
+<div class="download">
+  <a class="voorbeeld" href="{{ game.archive.pdf }}"><img src="{{ game.archive.preview }}" alt="Eerste pagina van de scan van {{ game.title }}" width="{{ game.archive.dims[0] }}" height="{{ game.archive.dims[1] }}"></a>
+  <div>
+    <a class="knop groot" href="{{ game.archive.pdf }}" download="{{ game.archive.filename }}">Download de pdf</a>
+    <p>{{ game.archive.pages }} {{ 'pagina' if game.archive.pages == 1 else "pagina's" }}, {{ game.archive.size }}</p>
+    {% if game.archive.summary %}<div class="beschrijving"><strong>Wat je ziet</strong>{{ game.archive.summary|md }}</div>{% endif %}
+  </div>
+</div>
+{{ deel.transcript('Transcript van de scan', game.archive.transcript) }}
+{% endblock %}

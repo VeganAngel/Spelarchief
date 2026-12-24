@@ -1,0 +1,67 @@
+{# Building blocks that several pages share. #}
+
+{% macro speler(g) %}
+<div class="speler">
+  {% if g.video.thumbnail %}<img src="{{ g.video.thumbnail }}" alt="" width="640" height="360" loading="lazy">{% endif %}
+  <a class="speel" href="{{ g.video.youtube or g.video.vimeo }}" data-embed="{{ g.video.embed }}" data-titel="{{ g.title }}"><span>Speel de video af</span></a>
+</div>
+<p class="links">
+  {% if g.video.youtube %}<a href="{{ g.video.youtube }}">Bekijk op YouTube</a>{% endif %}
+  {% if g.video.vimeo %}<a href="{{ g.video.vimeo }}">Bekijk op Vimeo</a>{% endif %}
+</p>
+{% endmacro %}
+
+{% macro videoblok(g, niveau=2) %}
+<article class="item">
+  <h{{ niveau }}><a href="{{ g.video.url }}"><time datetime="{{ g.video.date }}">{{ g.video.date|nl_date }}</time>: {{ g.title }}</a></h{{ niveau }}>
+  {{ speler(g) }}
+  {% if g.video.summary %}<div class="beschrijving"><strong>Wat je ziet</strong>{{ g.video.summary|md }}</div>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro scanblok(g, niveau=2) %}
+<article class="item scan">
+  <h{{ niveau }}><a href="{{ g.archive.url }}"><time datetime="{{ g.archive.date }}">{{ g.archive.date|nl_date }}</time>: {{ g.title }}</a></h{{ niveau }}>
+  <a class="voorbeeld" href="{{ g.archive.url }}"><img src="{{ g.archive.preview }}" alt="Eerste pagina van de scan van {{ g.title }}" width="{{ g.archive.dims[0] }}" height="{{ g.archive.dims[1] }}" loading="lazy"></a>
+  <div>
+    {% if g.archive.summary %}<div class="beschrijving"><strong>Wat je ziet</strong>{{ g.archive.summary|md }}</div>{% endif %}
+    <p class="links"><a href="{{ g.archive.url }}">Naar de scan in het Archief</a></p>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro kiezer(key, letters, used, cats, counts, current='') %}
+<form class="zoek binnen" action="/zoeken/" role="search">
+  <label for="zoek-{{ key }}">Zoek in {{ 'de Videobank' if key == 'videobank' else 'het Archief' }}</label>
+  <input id="zoek-{{ key }}" type="search" name="q" required>
+  <input type="hidden" name="in" value="{{ key }}">
+  <button>Zoek</button>
+</form>
+<h2>Op letter</h2>
+<p class="letters">
+  {% for l in letters %}
+  {% if l in used %}<a href="/{{ key }}/letter/{{ l|lower }}/"{% if l == current %} aria-current="page"{% endif %}>{{ l }}</a>{% else %}<span>{{ l }}</span>{% endif %}
+  {% endfor %}
+</p>
+<h2>Op categorie</h2>
+<ul class="cats">
+  {% for c in cats %}
+  <li><a href="/{{ key }}/categorie/{{ c|slug }}/"{% if c == current %} aria-current="page"{% endif %}>{{ c }}</a> ({{ counts[c] }})</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro gegevens(g) %}
+<dl class="gegevens">
+  <div><dt>Categorie</dt><dd>{{ g.category }}</dd></div>
+  {% if g.year %}<div><dt>Jaar</dt><dd>{{ g.year }}</dd></div>{% endif %}
+  {% if g.publisher %}<div><dt>Uitgever</dt><dd>{{ g.publisher }}</dd></div>{% endif %}
+</dl>
+{% endmacro %}
+
+{% macro transcript(naam, tekst) %}
+<details class="transcript" open>
+  <summary>{{ naam }}</summary>
+  <div>{% if tekst %}{{ tekst|md }}{% else %}<p>Het transcript volgt nog.</p>{% endif %}</div>
+</details>
+{% endmacro %}

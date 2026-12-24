@@ -1,0 +1,10 @@
+{% extends "basis.html" %}
+{% block main %}
+<section class="tekst">{{ text }}</section>
+{% for g in video %}
+<section><h2 class="balk">Nieuwste video</h2>{{ deel.videoblok(g, 3) }}</section>
+{% endfor %}
+{% for g in scan %}
+<section><h2 class="balk">Nieuwste scan</h2>{{ deel.scanblok(g, 3) }}</section>
+{% endfor %}
+{% endblock %}

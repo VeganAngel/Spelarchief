@@ -1,0 +1,10 @@
+{% extends "basis.html" %}
+{% block main %}
+<h1>Zoeken</h1>
+<form class="zoek binnen" action="/zoeken/" role="search">
+  <label for="zoek-alles">Zoek op titel, categorie of tekst uit een transcript</label>
+  <input id="zoek-alles" type="search" name="q" required>
+  <button>Zoek</button>
+</form>
+<div id="resultaten" aria-live="polite"><noscript>Zoeken werkt alleen met JavaScript. Je kunt ook bladeren in de Videobank en het Archief.</noscript></div>
+{% endblock %}
