@@ -1,0 +1,77 @@
+# Tells Pages CMS which forms to show you.
+media:
+  - name: images
+    label: Images
+    input: files/images
+    output: /files/images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: pdf
+    label: PDF scans
+    input: files/pdf
+    output: /files/pdf
+    extensions: [pdf]
+    rename: safe
+    maxsize: 25MB
+
+content:
+  - name: games
+    label: Games
+    type: collection
+    path: games
+    filename: "{primary}.yml"
+    view:
+      fields: [title, category]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          # Add a new category by adding it to this list.
+          values: [Bordspellen, Dobbelspellen, Kaartspellen, Kwartetspellen]
+      - { name: year, label: Year of the game, type: string }
+      - { name: publisher, label: Publisher, type: string }
+      - { name: intro, label: Short introduction, type: text }
+      - { name: draft, label: Draft (keep off the website), type: boolean }
+      - name: video
+        label: Video (leave empty if there is none yet)
+        type: object
+        fields:
+          - { name: date, label: Upload date, type: date }
+          - { name: youtube, label: YouTube link, type: string }
+          - { name: vimeo, label: Vimeo link, type: string }
+          - { name: thumbnail, label: Own thumbnail (optional), type: image, options: { media: images } }
+          - { name: summary, label: Description for visually impaired visitors, type: text }
+          - { name: transcript, label: Transcript, type: text }
+      - name: archive
+        label: Archive (leave empty if there is no scan yet)
+        type: object
+        fields:
+          - { name: date, label: Date added, type: date }
+          - { name: pdf, label: PDF scan, type: file, options: { media: pdf } }
+          - { name: summary, label: Description for visually impaired visitors, type: text }
+          - { name: transcript, label: "Transcript (start each page with: ### Pagina 1)", type: text }
+
+  - name: home
+    label: "Page: Home"
+    type: file
+    path: pages/home.md
+    fields: [ { name: body, label: Text, type: rich-text } ]
+  - name: over
+    label: "Page: Over"
+    type: file
+    path: pages/over.md
+    fields: [ { name: body, label: Text, type: rich-text } ]
+  - name: contact
+    label: "Page: Contact"
+    type: file
+    path: pages/contact.md
+    fields: [ { name: body, label: Text, type: rich-text } ]
+  - name: changelog
+    label: "Page: Changelog"
+    type: file
+    path: pages/changelog.md
+    fields: [ { name: body, label: Text, type: rich-text } ]
