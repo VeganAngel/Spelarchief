@@ -3,7 +3,7 @@ name: Angel's Spelarchief
 description: Tweedehands spellen op video, met scans om te downloaden.
 start_year: 2026
 
-# "speeltafel" (style A) or "mix" (A with pixel icons and 2000s windows)
+# Style with pixel icons and 2000s windows
 style: mix
 
 youtube: youtube.com/angelsspelarchief
