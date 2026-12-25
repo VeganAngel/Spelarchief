@@ -19,7 +19,7 @@
 @font-face { font-family: OpenDyslexic; font-weight: 700; font-display: swap; size-adjust: 90%; src: url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/files/opendyslexic-latin-700-normal.woff2) format("woff2"); }
 
 /* ==========================================================
-   2. Base: style A, "speeltafel"
+   2. Base style of website
    ========================================================== */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -170,7 +170,7 @@ time { white-space: nowrap; }
 
 
 /* ==========================================================
-   2. Style "mix": A with pixel icons and 2000s windows
+   2. Adjusted style for pixel icons and 2000s windows style
    ========================================================== */
 [data-style=mix] body { background: #1c683e url(img/tegel.png); }
 [data-style=mix] .tafel { border: 3px outset #d9a765; background: #d9bd85; }
