@@ -53,6 +53,7 @@ content:
           - { name: date, label: Date added, type: date }
           - { name: pdf, label: PDF scan, type: file, options: { media: pdf } }
           - { name: summary, label: Description for visually impaired visitors, type: text }
+          - { name: history, label: History and findings, type: text }
           - { name: transcript, label: "Transcript (start each page with: ### Pagina 1)", type: text }
 
   - name: home

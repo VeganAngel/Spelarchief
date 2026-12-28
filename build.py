@@ -175,6 +175,7 @@ def load_game(file):
                 "preview": preview,
                 "dims": dims,
                 "summary": archive.get("summary") or "",
+                "history": archive.get("history") or "",
                 "transcript": archive.get("transcript") or "",
             }
     return game
@@ -251,7 +252,7 @@ def build():
         words = [g["title"], g["category"], g["year"], g["publisher"], g["intro"]]
         for part in ("video", "archive"):
             if part in g:
-                words += [g[part]["summary"], g[part]["transcript"]]
+                words += [g[part]["summary"], g[part]["transcript"], g[part].get("history")]
         index.append({"title": g["title"], "category": g["category"],
                       "video": g.get("video", {}).get("url", ""),
                       "archive": g.get("archive", {}).get("url", ""),
