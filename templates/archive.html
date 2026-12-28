@@ -17,5 +17,5 @@
     {% if game.archive.summary %}<div class="beschrijving"><strong>Wat je ziet</strong>{{ game.archive.summary|md }}</div>{% endif %}
   </div>
 </div>
-{{ deel.transcript('Transcript van de scan', game.archive.transcript) }}
+{{ deel.transcript('Transcript van de scan', game.archive.transcript, open=false) }}
 {% endblock %}

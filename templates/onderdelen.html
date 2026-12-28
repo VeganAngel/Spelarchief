@@ -1,3 +1,4 @@
+
 {# Building blocks that several pages share. #}
 
 {% macro speler(g) %}
@@ -59,8 +60,8 @@
 </dl>
 {% endmacro %}
 
-{% macro transcript(naam, tekst) %}
-<details class="transcript" open>
+{% macro transcript(naam, tekst, open=true) %}
+<details class="transcript"{% if open %} open{% endif %}>
   <summary>{{ naam }}</summary>
   <div>{% if tekst %}{{ tekst|md }}{% else %}<p>Het transcript volgt nog.</p>{% endif %}</div>
 </details>
